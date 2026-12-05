@@ -15,8 +15,7 @@ class assInfotextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjus
 	/**
 	 * @var ilassInfotextPlugin	The plugin object
 	 */
-	var $plugin = null;
-
+    private ilassInfotextPlugin $plugin;
 
 	/**
 	 * @var assInfotext	The question object
@@ -53,11 +52,7 @@ class assInfotextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjus
 	 */
 	public function editQuestion(bool $checkonly = false, ?bool $is_save_cmd = null): bool
 	{
-	    global $DIC;
-	    $lng = $DIC->language();
-	    
 	    $this->getQuestionTemplate();
-	    $plugin = $this->object->getPlugin();
 	    
 	    $save = $is_save_cmd ?? $this->isSaveCommand();
 		
@@ -107,7 +102,7 @@ class assInfotextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjus
 		if (!$hasErrors)
 		{
 			$this->writeQuestionGenericPostData();
-			$this->object->setPoints( str_replace( ",", ".", $_POST["points"] ));
+			$this->writeQuestionSpecificPostData(new ilPropertyFormGUI());
 			$this->saveTaxonomyAssignments();
 			return 0;
 		}
@@ -133,17 +128,12 @@ class assInfotextGUI extends assQuestionGUI implements ilGuiQuestionScoringAdjus
         bool $show_specific_inline_feedback = false
         ): string {
 		// no solution to show for assInfotext
-		if ($active_id)
-		{
-			$template = new ilTemplate("tpl.il_as_qpl_infotext_output.html", true, true, 'public/Customizing/global/plugins/Modules/TestQuestionPool/Questions/assInfotext');
-			$template->setVariable("QUESTIONTEXT", $this->object->getQuestionForHTMLOutput());
-		}
-
+		$template = new ilTemplate("tpl.il_as_qpl_infotext_output.html", true, true, 'public/Customizing/global/plugins/Modules/TestQuestionPool/Questions/assInfotext');
+		$template->setVariable("QUESTIONTEXT", $this->object->getQuestionForHTMLOutput());
 		$questionoutput = $template->get();
-		$pageoutput = $this->outQuestionPage("", $is_question_postponed, $active_id, $questionoutput);
+		$pageoutput = $this->outQuestionPage('', $is_question_postponed, $active_id, $questionoutput, $show_specific_inline_feedback);
 		return $pageoutput;
 	}
-
 	
 	/**
 	 * Get the output for question preview

@@ -1,7 +1,7 @@
 # assInfotext
-Infotext/Restudy-Questiontypeplugin for ILIAS 10
+Infotext/Restudy-Questiontypeplugin for ILIAS 11
 
-For ILIAS 4.4 to 9 see the [**Releases**](https://github.com/kyro46/assInfotext/releases)
+For ILIAS 4.4 to 10 see the [**Releases**](https://github.com/kyro46/assInfotext/releases)
 
 ### Questiontype that allows inserting an additional element in your test, without any inputfields ###
 

@@ -92,7 +92,7 @@ class assInfotext extends assQuestion implements ilObjQuestionScoringAdjustable
 	{
 	    global $DIC;
 	    
-	    if ($this->plugin == null)
+	    if ($this->plugin === null)
 	    {
 	        /** @var ilComponentFactory $component_factory */
 	        $component_factory = $DIC["component.factory"];
